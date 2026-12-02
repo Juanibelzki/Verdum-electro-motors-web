@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatKm, formatPrice, type Car } from "../data/cars";
 import type { HeroScene } from "../data/heroScenes";
+import {
+  ChristmasHeroDecor,
+  ChristmasHeroGifts,
+  ChristmasHeroGlow,
+} from "../christmas/ChristmasTheme";
 import { ArrowUpRight, Calendar, MapPin } from "./Icons";
 
 const FADE_MS = 1000;
@@ -321,6 +326,7 @@ export default function Hero({
 
   return (
     <section id="top" className="relative overflow-hidden bg-cream">
+      <ChristmasHeroDecor />
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         <div className="mx-auto grid h-full max-w-[1440px] grid-cols-4 px-10">
           {Array.from({ length: 4 }).map((_, index) => (
@@ -418,6 +424,7 @@ export default function Hero({
           <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/15" />
           {/* Soft scrim behind the copy so it stays legible over bright frames */}
           <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(20,36,30,0.78)_0%,rgba(20,36,30,0.34)_45%,transparent_78%)] lg:bg-[radial-gradient(130%_115%_at_12%_92%,rgba(20,36,30,0.85)_0%,rgba(20,36,30,0.42)_38%,transparent_72%)]" />
+          <ChristmasHeroGlow />
 
           {/* Content */}
           <div className="relative z-10 flex flex-1 flex-col justify-between gap-12 p-5 sm:p-8 lg:p-12">
@@ -586,6 +593,7 @@ export default function Hero({
             </div>
           </div>
         </div>
+        <ChristmasHeroGifts />
 
         <div className="mt-12 grid grid-cols-2 gap-y-6 border-t border-line pt-7 sm:grid-cols-4 sm:gap-0">
           {stats.map((stat, index) => (

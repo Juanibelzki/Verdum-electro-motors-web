@@ -6,6 +6,7 @@ import {
   whatsappLink,
   type Car,
 } from "../data/cars";
+import { ChristmasCardTag } from "../christmas/ChristmasTheme";
 import type { VehicleCategory } from "../data/vehicles";
 import { cn } from "../utils/cn";
 import {
@@ -144,6 +145,7 @@ function CarCard({
             0 km
           </span>
         )}
+        <ChristmasCardTag raised={car.km === 0} />
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">

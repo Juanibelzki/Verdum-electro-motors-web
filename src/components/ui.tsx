@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { ChristmasHat } from "../christmas/ChristmasTheme";
 import { cn } from "../utils/cn";
 import { Star, X } from "./Icons";
 
@@ -85,7 +86,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
     >
       <span
         className={cn(
-          "grid h-9 w-9 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-[-8deg]",
+          "relative grid h-9 w-9 place-items-center rounded-full transition-transform duration-300 group-hover:rotate-[-8deg]",
           light ? "bg-lime text-ink" : "bg-ink text-lime"
         )}
       >
@@ -96,6 +97,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
           className="h-10 w-10 object-contain"
           draggable={false}
         />
+        <ChristmasHat />
       </span>
       <span className="flex flex-col justify-center leading-none">
         <span

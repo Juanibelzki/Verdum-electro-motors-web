@@ -10,6 +10,7 @@ import SellCar from "./components/SellCar";
 import ScheduleModal from "./components/ScheduleModal";
 import Showroom, { Faq } from "./components/Showroom";
 import Testimonials from "./components/Testimonials";
+import { ChristmasAmbience } from "./christmas/ChristmasTheme";
 import type { Car } from "./data/cars";
 import { useHeroScenes } from "./data/useHeroScenes";
 import { useShowroomStories } from "./data/useShowroomStories";
@@ -58,6 +59,7 @@ export default function App() {
       </main>
 
       <Footer onSchedule={() => openSchedule()} />
+      <ChristmasAmbience />
 
       {selectedCar && (
         <CarDetailModal
