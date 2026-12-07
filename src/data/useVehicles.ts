@@ -48,10 +48,25 @@ export function useVehicles() {
 
     setState((current) => ({ ...current, loading: true, error: null }));
 
+    // Un reintento no reutiliza una carga vieja que quizás va a fallar.
+    if (force || !inFlight) {
+      const next = fetchVehicles();
+      inFlight = next;
+      next
+        .then((result) => {
+          if (inFlight === next) cache = result;
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          if (inFlight === next) inFlight = null;
+        });
+    }
+    const request = inFlight as Promise<VehiclesResult>;
+
     try {
-      inFlight = inFlight ?? fetchVehicles();
-      const result = await inFlight;
-      cache = result;
+      const result = await request;
+      // Si mientras tanto arrancó otra carga, esta respuesta quedó vieja.
+      if (inFlight !== null && inFlight !== request) return;
       setState({
         loading: false,
         error: null,
@@ -60,6 +75,7 @@ export function useVehicles() {
         categories: result.categories,
       });
     } catch {
+      if (inFlight !== null && inFlight !== request) return;
       setState({
         loading: false,
         error:
@@ -68,8 +84,6 @@ export function useVehicles() {
         featured: null,
         categories: [],
       });
-    } finally {
-      inFlight = null;
     }
   }, []);
 
