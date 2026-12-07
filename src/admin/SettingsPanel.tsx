@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from "../components/Icons";
 import type { AdminCategory, AdminVehicle } from "./stockApi";
+import StorageCleanupCard from "./StorageCleanupCard";
 
 type SettingsPanelProps = {
   vehicles: AdminVehicle[];
@@ -315,6 +316,8 @@ export default function SettingsPanel({
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </SettingsCard>
+
+        <StorageCleanupCard />
       </div>
 
       <div className="mt-5 flex gap-3 rounded-2xl border border-line bg-paper p-4 text-[11.5px] leading-relaxed text-muted">

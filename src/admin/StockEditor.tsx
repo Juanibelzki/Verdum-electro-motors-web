@@ -38,6 +38,7 @@ import { inferVehicleSpecs } from "../data/vehicles";
 import {
   deleteVehicleComplete,
   deleteVehiclePhoto,
+  extractStoragePath,
   insertVehiclePhotos,
   MAX_VEHICLE_PHOTOS,
   MAX_VEHICLE_PHOTO_BYTES,
@@ -49,6 +50,7 @@ import {
   type AdminVehicle,
   type VehicleFormInput,
 } from "./stockApi";
+import { deleteFromStorage } from "../data/storage";
 
 type StockEditorProps = {
   vehicle: AdminVehicle | null;
@@ -590,6 +592,9 @@ export default function StockEditor({
     setAutofillNotice(null);
 
     const vehicleId = vehicle?.id ?? crypto.randomUUID();
+    // Fotos subidas a Storage que todavía no quedaron registradas en "photos".
+    // Si algo falla, se borran para que no queden archivos sin uso.
+    let pendingUploads: string[] = [];
 
     try {
       const newPhotos = photos.filter(
@@ -605,6 +610,7 @@ export default function StockEditor({
         );
         const url = await uploadVehiclePhoto(photo.file, vehicleId, index);
         uploadedByKey.set(photo.key, url);
+        pendingUploads.push(url);
       }
 
       setSaveStage("Guardando ficha...");
@@ -639,12 +645,23 @@ export default function StockEditor({
         (photo): photo is EditorPhoto & { id: string } =>
           !photo.isNew && Boolean(photo.id)
       );
-      const removedPhotoIds = (vehicle?.photos ?? [])
-        .map((photo) => photo.id)
-        .filter((id) => !photos.some((photo) => photo.id === id));
+      const removedPhotos = (vehicle?.photos ?? []).filter(
+        (removed) => !photos.some((photo) => photo.id === removed.id)
+      );
 
-      if (removedPhotoIds.length > 0) {
-        await Promise.all(removedPhotoIds.map(deleteVehiclePhoto));
+      if (removedPhotos.length > 0) {
+        await Promise.all(
+          removedPhotos.map((photo) => deleteVehiclePhoto(photo.id))
+        );
+        // Además de la fila, se borra el archivo para no dejarlo sin uso.
+        const removedPaths = removedPhotos
+          .map((photo) => extractStoragePath(photo.url))
+          .filter((path): path is string => Boolean(path));
+        if (removedPaths.length > 0) {
+          void deleteFromStorage("stock-photos", removedPaths).catch(() => {
+            // Si falla, aparece luego en "Archivos sin uso".
+          });
+        }
       }
 
       if (existingPhotos.length > 0) {
@@ -668,6 +685,7 @@ export default function StockEditor({
       if (newPhotoRows.length > 0) {
         await insertVehiclePhotos(vehicleId, newPhotoRows);
       }
+      pendingUploads = [];
 
       onSaved(
         active
@@ -675,6 +693,14 @@ export default function StockEditor({
           : "Borrador guardado. No se muestra en el sitio hasta que lo publiques."
       );
     } catch (cause) {
+      const orphanPaths = pendingUploads
+        .map((url) => extractStoragePath(url))
+        .filter((path): path is string => Boolean(path));
+      if (orphanPaths.length > 0) {
+        void deleteFromStorage("stock-photos", orphanPaths).catch(() => {
+          // Si no se pueden borrar, quedan para "Archivos sin uso" en Ajustes.
+        });
+      }
       setFormError(
         cause instanceof Error
           ? cause.message
