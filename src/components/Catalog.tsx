@@ -108,7 +108,7 @@ function CarCard({
 
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3.5">
           {car.featured ? (
-            <span className="rounded-full bg-lime/95 px-2.5 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.13em] text-ink backdrop-blur-md">
+            <span className="rounded-full bg-lime/95 px-2.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-ink backdrop-blur-md">
               {car.badge}
             </span>
           ) : (
@@ -132,7 +132,7 @@ function CarCard({
           </button>
         </div>
 
-        <div className="absolute bottom-3.5 left-3.5 flex items-center gap-1.5 rounded-full bg-ink/80 px-2.5 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur-md">
+        <div className="absolute bottom-3.5 left-3.5 flex items-center gap-1.5 rounded-full bg-ink/80 px-2.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur-md">
           {car.fuel === "Eléctrico" ? (
             <Zap className="h-3 w-3 text-lime" />
           ) : (
@@ -141,7 +141,7 @@ function CarCard({
           {car.fuel !== "Consultar" ? car.fuel : car.body}
         </div>
         {car.km === 0 && (
-          <span className="absolute bottom-3.5 right-3.5 rounded-full bg-cream/90 px-2.5 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.1em] text-ink backdrop-blur-md">
+          <span className="absolute bottom-3.5 right-3.5 rounded-full bg-cream/90 px-2.5 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-ink backdrop-blur-md">
             0 km
           </span>
         )}
@@ -151,7 +151,7 @@ function CarCard({
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[9.5px] font-bold uppercase tracking-[0.2em] text-muted">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted">
               {car.brand}
             </p>
             <h3 className="mt-1.5 line-clamp-2 text-[18px] font-extrabold leading-tight tracking-[-0.025em] text-ink">
@@ -159,7 +159,7 @@ function CarCard({
             </h3>
             <p className="mt-1 truncate text-[11px] leading-relaxed text-muted">{car.version}</p>
           </div>
-          <span className="mt-0.5 shrink-0 rounded-full border border-line px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-moss">
+          <span className="mt-0.5 shrink-0 rounded-full border border-line px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.08em] text-moss">
             {car.condition}
           </span>
         </div>
@@ -181,7 +181,7 @@ function CarCard({
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <div className="min-w-0">
-            <p className="text-[8.5px] font-bold uppercase tracking-[0.16em] text-muted">Precio</p>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Precio</p>
             <p className="mt-0.5 text-[15px] font-extrabold leading-tight tracking-[-0.03em] text-ink">
               {formatPrice(car.price)}
             </p>
@@ -348,12 +348,10 @@ export default function Catalog({
         <Reveal>
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow>01 — Catálogo</Eyebrow>
-              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.05em] text-ink">
+              <Eyebrow>Catálogo</Eyebrow>
+              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink">
                 Encontrá tu próximo{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-forest">
-                  favorito.
-                </span>
+                favorito.
               </h2>
               <p className="mt-4 max-w-lg text-[13.5px] leading-relaxed text-muted">
                 Stock real, fotos reales y disponibilidad actualizada. Precios y financiamiento
@@ -622,7 +620,7 @@ export default function Catalog({
         <Reveal>
           <div className="mt-8 flex flex-col items-start justify-between gap-5 overflow-hidden rounded-[1.5rem] bg-forest p-6 text-cream sm:flex-row sm:items-center sm:p-8">
             <div className="relative">
-              <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-lime/80">
+              <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-lime/80">
                 Búsqueda personalizada
               </p>
               <p className="mt-2 max-w-md text-[19px] font-extrabold leading-snug tracking-[-0.025em] sm:text-[22px]">

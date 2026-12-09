@@ -55,7 +55,7 @@ export type AdminVehicle = {
 
 type RawAdminVehicle = Omit<AdminVehicle, "photos" | "potencia"> & {
   potencia?: number | string | null;
-  photos?: never;
+  photos?: AdminPhoto[] | null;
 };
 
 export type AdminStockResult = {
@@ -150,29 +150,20 @@ const request = async <T>(path: string, init?: RequestInit): Promise<T> => {
 };
 
 export async function fetchAdminStock(): Promise<AdminStockResult> {
-  const [rawVehicles, photos, categories] = await Promise.all([
+  // Fotos embebidas por vehículo: una consulta suelta a "photos" se corta
+  // en el límite de filas de la API (1000 por defecto).
+  const [rawVehicles, categories] = await Promise.all([
     request<RawAdminVehicle[]>(
-      "vehicles?select=*&order=created_at.desc"
-    ),
-    request<AdminPhoto[]>(
-      "photos?select=id,vehicle_id,url,url_thumb,posicion&order=posicion.asc"
+      "vehicles?select=*,photos(id,vehicle_id,url,url_thumb,posicion)&order=created_at.desc"
     ),
     request<AdminCategory[]>(
-      "categories?select=id,slug,nombre,posicion&order=posicion.asc"
+      "categories?select=id,slug,nombre,posicion&order=posicion.asc,slug.asc"
     ),
   ]);
 
   const specsReady =
     rawVehicles.length > 0 &&
     Object.prototype.hasOwnProperty.call(rawVehicles[0], "version");
-
-  const photosByVehicle = new Map<string, AdminPhoto[]>();
-  for (const photo of photos) {
-    if (!photo.url) continue;
-    const list = photosByVehicle.get(photo.vehicle_id) ?? [];
-    list.push(photo);
-    photosByVehicle.set(photo.vehicle_id, list);
-  }
 
   const vehicles = rawVehicles.map((vehicle) => ({
     ...vehicle,
@@ -185,9 +176,9 @@ export async function fetchAdminStock(): Promise<AdminStockResult> {
     combustible: vehicle.combustible ?? null,
     carroceria: vehicle.carroceria ?? null,
     traccion: vehicle.traccion ?? null,
-    photos: (photosByVehicle.get(vehicle.id) ?? []).sort(
-      (a, b) => (a.posicion ?? 0) - (b.posicion ?? 0)
-    ),
+    photos: (vehicle.photos ?? [])
+      .filter((photo) => Boolean(photo?.url))
+      .sort((a, b) => (a.posicion ?? 0) - (b.posicion ?? 0)),
   }));
 
   return { vehicles, categories, specsReady };

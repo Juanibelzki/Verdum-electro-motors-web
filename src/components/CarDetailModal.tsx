@@ -100,7 +100,7 @@ export default function CarDetailModal({
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <span className="absolute left-3 top-3 rounded-full bg-ink/55 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur-md">
+              <span className="absolute left-3 top-3 rounded-full bg-ink/55 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur-md">
                 {activePhoto + 1} / {photos.length}
               </span>
             </>
@@ -108,19 +108,19 @@ export default function CarDetailModal({
 
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-lime px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-ink">
+              <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-ink">
                 {car.condition}
               </span>
-              <span className="rounded-full border border-white/25 bg-ink/25 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur">
+              <span className="rounded-full border border-white/25 bg-ink/25 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur">
                 {car.category}
               </span>
               {car.featured && (
-                <span className="rounded-full border border-lime/40 bg-lime/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.12em] text-lime backdrop-blur">
+                <span className="rounded-full border border-lime/40 bg-lime/15 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-lime backdrop-blur">
                   Destacado
                 </span>
               )}
             </div>
-            <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-cream/60">
+            <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream/60">
               {car.brand}
             </p>
             <h2 className="mt-1 text-[26px] font-extrabold leading-tight tracking-[-0.04em] text-cream sm:text-[34px]">
@@ -176,7 +176,7 @@ export default function CarDetailModal({
                   >
                     <div className="flex items-center gap-1.5 text-muted">
                       <Icon className="h-3.5 w-3.5" />
-                      <span className="text-[9px] font-bold uppercase tracking-[0.12em]">
+                      <span className="text-[10.5px] font-bold uppercase tracking-[0.12em]">
                         {spec.label}
                       </span>
                     </div>
@@ -190,7 +190,7 @@ export default function CarDetailModal({
 
             {car.description && (
               <div className="mt-6">
-                <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
                   Descripción
                 </p>
                 <p className="mt-2 whitespace-pre-line text-[11.5px] leading-relaxed text-moss">
@@ -202,7 +202,7 @@ export default function CarDetailModal({
             {car.features.length > 0 && (
               <div className="mt-6">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
                     Equipamiento
                   </p>
                   <span className="rounded-full bg-cream px-2.5 py-1 text-[9px] font-bold text-moss">
@@ -235,7 +235,7 @@ export default function CarDetailModal({
           </div>
 
           <aside className="order-1 h-fit rounded-2xl border border-line/80 bg-cream/60 p-5 sm:order-2 sm:sticky sm:top-0">
-            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-muted">Precio</p>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Precio</p>
             <p className="mt-1 text-[27px] font-extrabold leading-none tracking-[-0.04em] text-ink">
               {formatPrice(car.price)}
             </p>

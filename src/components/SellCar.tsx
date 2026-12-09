@@ -260,13 +260,11 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
             <div className="relative grid items-center gap-9 lg:grid-cols-[1.03fr_0.97fr] lg:gap-14">
               <div>
                 <Eyebrow className="text-ink/55">
-                  04 — Entregar como parte de pago
+                  Entregar como parte de pago
                 </Eyebrow>
-                <h2 className="mt-4 max-w-xl text-[clamp(2.05rem,4.2vw,3.3rem)] font-extrabold leading-[1.01] tracking-[-0.05em] text-ink">
+                <h2 className="mt-4 max-w-xl text-[clamp(2.05rem,4.2vw,3.3rem)] font-extrabold leading-[1.01] tracking-[-0.035em] text-ink">
                   Tu auto actual vale{" "}
-                  <span className="font-serif font-normal italic tracking-[-0.01em]">
-                    más de lo que pensás.
-                  </span>
+                  más de lo que pensás.
                 </h2>
                 <p className="mt-4 max-w-md text-[13px] leading-relaxed text-ink/60">
                   Tasamos tu vehículo sin costo y en menos de 24 horas.
@@ -319,7 +317,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                     <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-lime text-ink">
                       <Check className="h-6 w-6" strokeWidth={2.3} />
                     </span>
-                    <p className="mt-5 text-[9.5px] font-bold uppercase tracking-[0.2em] text-muted">
+                    <p className="mt-5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted">
                       Consulta preparada
                     </p>
                     <p className="mt-2 text-[26px] font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-[29px]">
@@ -361,7 +359,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                   <form onSubmit={handleSubmit}>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">
+                        <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
                           Tasación online
                         </p>
                         <h3 className="mt-1.5 text-[21px] font-extrabold tracking-[-0.03em] text-ink">
@@ -381,7 +379,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                       <div>
                         <label
                           htmlFor="sell-brand"
-                          className="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted"
+                          className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted"
                         >
                           Marca
                         </label>
@@ -399,7 +397,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                       <div>
                         <label
                           htmlFor="sell-model"
-                          className="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted"
+                          className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted"
                         >
                           Modelo
                         </label>
@@ -417,7 +415,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                       <div>
                         <label
                           htmlFor="sell-year"
-                          className="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted"
+                          className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted"
                         >
                           Año
                         </label>
@@ -443,7 +441,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                       <div>
                         <label
                           htmlFor="sell-km"
-                          className="mb-1.5 block text-[9.5px] font-bold uppercase tracking-[0.12em] text-muted"
+                          className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted"
                         >
                           Kilómetros
                         </label>
@@ -477,7 +475,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-[9.5px] font-bold uppercase tracking-[0.16em] text-moss">
+                          <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-moss">
                             Queremos conocer tu vehículo
                           </p>
                           <p className="mt-1 text-[10.5px] leading-relaxed text-muted">

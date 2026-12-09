@@ -69,11 +69,9 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
           <div className="relative grid items-end gap-9 lg:grid-cols-[1.25fr_0.75fr]">
             <div>
               <Eyebrow light>El próximo paso</Eyebrow>
-              <h2 className="mt-4 max-w-2xl text-[clamp(2.4rem,5.2vw,4.3rem)] font-extrabold leading-[0.98] tracking-[-0.055em] text-cream">
+              <h2 className="mt-4 max-w-2xl text-[clamp(2.4rem,5.2vw,4.3rem)] font-extrabold leading-[0.98] tracking-[-0.035em] text-cream">
                 Tu próximo auto está a un{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-lime">
-                  paso.
-                </span>
+                paso.
               </h2>
               <p className="mt-4 max-w-md text-[13px] leading-relaxed text-cream/50">
                 Agendá una visita y conocé el auto que te gusta. Tomate tu tiempo para decidir;
@@ -140,7 +138,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
           </div>
 
           <div>
-            <p className="text-[9.5px] font-bold uppercase tracking-[0.2em] text-lime/70">Explorar</p>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-lime/70">Explorar</p>
             <ul className="mt-4 space-y-2.5">
               {exploreLinks.map((link) => (
                 <li key={link.label}>
@@ -156,7 +154,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
           </div>
 
           <div>
-            <p className="text-[9.5px] font-bold uppercase tracking-[0.2em] text-lime/70">Compañía</p>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-lime/70">Compañía</p>
             <ul className="mt-4 space-y-2.5">
               {companyLinks.map((link) => (
                 <li key={link.label}>
@@ -172,7 +170,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
           </div>
 
           <div>
-            <p className="text-[9.5px] font-bold uppercase tracking-[0.2em] text-lime/70">Newsletter</p>
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-lime/70">Newsletter</p>
             <p className="mt-4 text-[15px] font-bold tracking-[-0.01em] text-cream">
               Nuevos ingresos, primero.
             </p>

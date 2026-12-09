@@ -43,10 +43,10 @@ type RawVehicle = {
   seccion: string | null;
   category_id: string | null;
   created_at: string | null;
+  photos?: RawPhoto[] | null;
 };
 
 type RawPhoto = {
-  vehicle_id: string;
   url: string;
   posicion: number | null;
 };
@@ -539,26 +539,23 @@ function normalizeVehicle(
 }
 
 export async function fetchVehicles(): Promise<VehiclesResult> {
-  const [vehicles, photos, categories] = await Promise.all([
+  // Las fotos vienen embebidas en cada vehículo: una consulta aparte a
+  // "photos" se corta en el límite de filas de la API (1000 por defecto)
+  // y los autos del final quedarían sin fotos.
+  const [vehicles, categories] = await Promise.all([
     rest<RawVehicle[]>(
-      "vehicles?select=*&activo=eq.true&status=eq.publicado&order=created_at.desc"
+      "vehicles?select=*,photos(url,posicion)&activo=eq.true&status=eq.publicado&order=created_at.desc"
     ),
-    rest<RawPhoto[]>("photos?select=vehicle_id,url,posicion&order=posicion.asc"),
-    rest<RawCategory[]>("categories?select=id,slug,nombre,posicion&order=posicion.asc"),
+    rest<RawCategory[]>(
+      "categories?select=id,slug,nombre,posicion&order=posicion.asc,slug.asc"
+    ),
   ]);
 
   const categoriesById = new Map(categories.map((category) => [category.id, category]));
-  const photosByVehicle = new Map<string, RawPhoto[]>();
-
-  for (const photo of photos) {
-    if (!photo.url) continue;
-    const list = photosByVehicle.get(photo.vehicle_id) ?? [];
-    list.push(photo);
-    photosByVehicle.set(photo.vehicle_id, list);
-  }
 
   const normalized = vehicles.map((vehicle) => {
-    const vehiclePhotos = (photosByVehicle.get(vehicle.id) ?? [])
+    const vehiclePhotos = (vehicle.photos ?? [])
+      .filter((photo) => Boolean(photo?.url))
       .sort((a, b) => (a.posicion ?? 0) - (b.posicion ?? 0))
       .map((photo) => photo.url);
     return normalizeVehicle(

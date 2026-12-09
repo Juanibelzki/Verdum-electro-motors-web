@@ -78,13 +78,11 @@ export default function Experience({ onSchedule }: { onSchedule: () => void }) {
 
           <div>
             <Reveal>
-              <Eyebrow>06 — La experiencia Verdun</Eyebrow>
-              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.05em] text-ink">
+              <Eyebrow>La experiencia Verdun</Eyebrow>
+              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink">
                 Comprar un auto
                 <br className="hidden sm:block" /> puede ser{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-forest">
-                  simple.
-                </span>
+                simple.
               </h2>
               <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-muted">
                 Desde 1994 cambiamos la forma de comprar un auto: menos sala de ventas, más
