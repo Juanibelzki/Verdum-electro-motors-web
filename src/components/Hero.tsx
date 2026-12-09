@@ -455,9 +455,9 @@ export default function Hero({
                   elección.
                 </h1>
 
-                <p className="mt-6 max-w-[470px] text-[14.5px] leading-relaxed text-cream/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] sm:text-[15px]">
-                  Autos 0KM y usados garantizados, con financiamiento por crédito prendario con banco y entrega inmediata
-                  en Corrientes. Sin vueltas, sin letra chica.
+                <p className="mt-6 max-w-[500px] text-[16px] leading-[1.6] text-cream/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] sm:text-[17px]">
+                  Autos 0KM y usados en Av. Chacabuco 1725, Corrientes. Financiamos hasta el 50% con crédito
+                  prendario y podés entregar tu auto como parte de pago.
                 </p>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

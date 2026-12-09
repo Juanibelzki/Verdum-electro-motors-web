@@ -52,7 +52,7 @@ export default function Financing({ onSchedule }: { onSchedule: () => void }) {
                 Tu próximo auto, con{" "}
                 crédito prendario.
               </h2>
-              <p className="mt-5 max-w-md text-[13.5px] leading-relaxed text-cream/55">
+              <p className="mt-5 max-w-lg text-[16px] leading-[1.6] text-cream/75">
                 Financiamiento por crédito prendario con banco de hasta el 50% del valor del
                 vehículo. Contanos qué vehículo te interesa y coordinamos la gestión con un asesor.
               </p>

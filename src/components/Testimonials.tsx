@@ -44,7 +44,7 @@ export default function Testimonials() {
                 Ellos ya{" "}
                 eligieron.
               </h2>
-              <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-muted">
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-ink/75">
                 Más de 30 años de trayectoria y una sola forma de trabajar: que la experiencia sea
                 tan buena como el auto.
               </p>
