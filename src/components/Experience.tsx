@@ -84,7 +84,7 @@ export default function Experience({ onSchedule }: { onSchedule: () => void }) {
                 <br className="hidden sm:block" /> puede ser{" "}
                 simple.
               </h2>
-              <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-muted">
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-ink/75">
                 Desde 1994 cambiamos la forma de comprar un auto: menos sala de ventas, más
                 asesoramiento. Menos trámites, más tiempo manejando.
               </p>

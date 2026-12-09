@@ -266,7 +266,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                   Tu auto actual vale{" "}
                   más de lo que pensás.
                 </h2>
-                <p className="mt-4 max-w-md text-[13px] leading-relaxed text-ink/60">
+                <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-ink/75">
                   Tasamos tu vehículo sin costo y en menos de 24 horas.
                   Entregalo como parte de pago de tu próximo auto y nosotros nos
                   ocupamos de la transferencia y el papeleo.

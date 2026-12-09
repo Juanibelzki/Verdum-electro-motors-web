@@ -353,9 +353,9 @@ export default function Catalog({
                 Encontrá tu próximo{" "}
                 favorito.
               </h2>
-              <p className="mt-4 max-w-lg text-[13.5px] leading-relaxed text-muted">
-                Stock real, fotos reales y disponibilidad actualizada. Precios y financiamiento
-                se confirman con un asesor.
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-ink/75">
+                Lo que hoy está en el salón, con las fotos de cada unidad. El precio y la cuota
+                te los pasa un asesor por WhatsApp.
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-full border border-line/80 bg-paper px-3.5 py-2 text-[10.5px] font-semibold text-moss">

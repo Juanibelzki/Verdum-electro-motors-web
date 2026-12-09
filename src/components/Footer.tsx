@@ -73,7 +73,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
                 Tu próximo auto está a un{" "}
                 paso.
               </h2>
-              <p className="mt-4 max-w-md text-[13px] leading-relaxed text-cream/50">
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-cream/75">
                 Agendá una visita y conocé el auto que te gusta. Tomate tu tiempo para decidir;
                 nosotros nos ocupamos del resto.
               </p>

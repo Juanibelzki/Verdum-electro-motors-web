@@ -287,9 +287,9 @@ export default function Showroom({
                 <br className="hidden sm:block" /> en{" "}
                 persona.
               </h2>
-              <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-muted">
-                Sin turnos obligatorios, sin vendedores que te persiguen. Un espacio para ver,
-                conocer y preguntar todo lo que quieras.
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-ink/75">
+                Estamos de lunes a sábado de 9 a 20 en Av. Chacabuco 1725. Podés venir sin turno,
+                ver los autos y preguntar todo lo que quieras.
               </p>
             </Reveal>
 
@@ -394,7 +394,7 @@ export function Faq({ onSchedule }: { onSchedule: () => void }) {
                 <br className="hidden sm:block" /> querés{" "}
                 saber.
               </h2>
-              <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-muted">
+              <p className="mt-4 max-w-lg text-[16px] leading-[1.6] text-ink/75">
                 Si tu duda no está acá, escribinos. Respondemos de verdad, no con respuestas
                 automáticas.
               </p>
