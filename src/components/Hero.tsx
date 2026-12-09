@@ -429,7 +429,7 @@ export default function Hero({
           {/* Content */}
           <div className="relative z-10 flex flex-1 flex-col justify-between gap-12 p-5 sm:p-8 lg:p-12">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <p className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cream/20 bg-ink/25 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-cream backdrop-blur-md max-[359px]:gap-2 max-[359px]:px-3 max-[359px]:tracking-[0.16em]">
+              <p className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cream/20 bg-ink/25 px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream backdrop-blur-md max-[359px]:gap-2 max-[359px]:px-3 max-[359px]:tracking-[0.1em]">
                 <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" />
                 Concesionaria · Corrientes
               </p>
@@ -446,16 +446,13 @@ export default function Hero({
 
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_270px] lg:items-end lg:gap-10">
               <div className="max-w-[800px]">
-                <h1 className="text-[clamp(1.8rem,8.5vw,3.6rem)] font-extrabold leading-[0.94] tracking-[-0.055em] text-cream [text-shadow:0_2px_10px_rgba(0,0,0,0.55),0_14px_50px_rgba(0,0,0,0.6)] sm:text-[clamp(2.8rem,6.4vw,4.4rem)] lg:text-[clamp(3.3rem,5.1vw,5rem)]">
+                <h1 className="text-[clamp(1.8rem,8.5vw,3.6rem)] font-extrabold leading-[0.94] tracking-[-0.035em] text-cream [text-shadow:0_2px_10px_rgba(0,0,0,0.55),0_14px_50px_rgba(0,0,0,0.6)] sm:text-[clamp(2.8rem,6.4vw,4.4rem)] lg:text-[clamp(3.3rem,5.1vw,5rem)]">
                   Tu próximo auto{" "}
                   <br />
                   no es una compra.{" "}
                   <br />
                   Es una{" "}
-                  <span className="relative isolate inline-block whitespace-nowrap font-serif font-normal italic tracking-[-0.025em] text-forest">
-                    <span className="absolute inset-x-[-3px] bottom-[0.1em] -z-10 h-[0.32em] -rotate-[0.6deg] bg-lime" />
-                    elección.
-                  </span>
+                  elección.
                 </h1>
 
                 <p className="mt-6 max-w-[470px] text-[14.5px] leading-relaxed text-cream/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.85)] sm:text-[15px]">
@@ -493,7 +490,7 @@ export default function Hero({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-moss">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-moss">
                         {featuredCar.condition === "0KM" ? "0KM destacado" : "Destacado"}
                       </p>
                       <p className="mt-2 truncate text-[18px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
@@ -525,7 +522,7 @@ export default function Hero({
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-moss">
+                      <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-moss">
                         Stock en vivo
                       </p>
                       <p className="mt-2 text-[18px] font-extrabold leading-tight tracking-[-0.02em] text-ink">
@@ -584,7 +581,7 @@ export default function Hero({
                       }`}
                     />
                   ))}
-                  <span className="ml-1 text-[9px] font-bold uppercase tracking-[0.2em] text-cream/40">
+                  <span className="ml-1 text-[10.5px] font-bold uppercase tracking-[0.2em] text-cream/40">
                     {String(normalizedActiveIndex + 1).padStart(2, "0")} /{" "}
                     {String(availableScenes.length).padStart(2, "0")}
                   </span>
@@ -614,7 +611,7 @@ export default function Hero({
         </div>
 
         <div className="mt-9 flex flex-col gap-4 border-t border-line/70 pt-6 sm:flex-row sm:items-center sm:gap-6">
-          <p className="shrink-0 text-[9px] font-bold uppercase tracking-[0.24em] text-muted/80">
+          <p className="shrink-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted/80">
             Marcas que representamos
           </p>
           <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
@@ -623,7 +620,7 @@ export default function Hero({
                 <span
                   key={`${brand}-${index}`}
                   aria-hidden={index >= brands.length}
-                  className="mr-10 inline-flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.13em] text-ink/45 transition hover:text-ink/75"
+                  className="mr-10 inline-flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.1em] text-ink/45 transition hover:text-ink/75"
                 >
                   {brand}
                   <span className="h-1 w-1 rounded-full bg-ink/25" aria-hidden="true" />

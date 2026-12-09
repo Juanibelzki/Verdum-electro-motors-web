@@ -39,12 +39,10 @@ export default function Testimonials() {
         <Reveal>
           <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <Eyebrow>05 — Clientes</Eyebrow>
-              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.05em] text-ink">
+              <Eyebrow>Clientes</Eyebrow>
+              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink">
                 Ellos ya{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-forest">
-                  eligieron.
-                </span>
+                eligieron.
               </h2>
               <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-muted">
                 Más de 30 años de trayectoria y una sola forma de trabajar: que la experiencia sea
@@ -53,7 +51,7 @@ export default function Testimonials() {
             </div>
 
             <div className="flex w-fit items-center gap-4 rounded-2xl border border-line/80 bg-cream px-5 py-4">
-              <p className="text-[36px] font-extrabold leading-none tracking-[-0.05em] text-ink">
+              <p className="text-[36px] font-extrabold leading-none tracking-[-0.035em] text-ink">
                 30
               </p>
               <div className="border-l border-line pl-4">
@@ -84,7 +82,7 @@ export default function Testimonials() {
                   />
                   <span
                     className={cn(
-                      "text-[9px] font-bold uppercase tracking-[0.18em]",
+                      "text-[10.5px] font-bold uppercase tracking-[0.1em]",
                       testimonial.dark ? "text-cream/35" : "text-muted/60"
                     )}
                   >

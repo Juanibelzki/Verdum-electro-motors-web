@@ -56,12 +56,11 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "flex items-center gap-3 text-[10.5px] font-bold uppercase tracking-[0.22em]",
+        "text-[12px] font-bold uppercase tracking-[0.1em]",
         light ? "text-cream/55" : "text-muted",
         className
       )}
     >
-      <span className={cn("h-px w-7", light ? "bg-cream/30" : "bg-ink/25")} />
       {children}
     </p>
   );
@@ -102,7 +101,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
       <span className="flex flex-col justify-center leading-none">
         <span
           className={cn(
-            "text-[16px] font-extrabold uppercase leading-none tracking-[0.26em]",
+            "text-[16px] font-extrabold uppercase leading-none tracking-[0.1em]",
             light ? "text-cream" : "text-ink"
           )}
         >
@@ -110,7 +109,7 @@ export function Logo({ light = false, className }: { light?: boolean; className?
         </span>
         <span
           className={cn(
-            "mt-1 text-[7.5px] font-semibold uppercase leading-none tracking-[0.24em]",
+            "mt-1 text-[10.5px] font-semibold uppercase leading-none tracking-[0.1em]",
             light ? "text-cream/45" : "text-muted"
           )}
         >

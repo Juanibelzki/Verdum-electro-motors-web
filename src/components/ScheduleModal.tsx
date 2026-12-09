@@ -98,7 +98,7 @@ export default function ScheduleModal({
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-lime text-ink">
             <Check className="h-7 w-7" strokeWidth={2.2} />
           </span>
-          <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.24em] text-muted">
+          <p className="mt-6 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
             Visita solicitada
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
@@ -110,7 +110,7 @@ export default function ScheduleModal({
           </p>
 
           <div className="mx-auto mt-7 max-w-md rounded-2xl border border-line/80 bg-cream/70 p-5 text-left">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+            <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted">
               Tu visita
             </p>
             <p className="mt-2 text-lg font-extrabold tracking-tight">
@@ -153,7 +153,7 @@ export default function ScheduleModal({
       ) : (
         <form onSubmit={handleSubmit} className="min-h-0 flex-1 overflow-y-auto">
           <div className="border-b border-line/70 bg-cream/60 px-6 pb-6 pt-7 sm:px-8 sm:pt-8">
-            <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-moss">
+            <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em] text-moss">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-moss" />
               Sin costo · Sin compromiso
             </p>
@@ -169,7 +169,7 @@ export default function ScheduleModal({
             <div>
               <label
                 htmlFor="schedule-car"
-                className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-muted"
+                className="mb-2 block text-[11px] font-bold uppercase tracking-[0.1em] text-muted"
               >
                 Auto de interés
               </label>
@@ -200,7 +200,7 @@ export default function ScheduleModal({
             </div>
 
             <div>
-              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.1em] text-muted">
                 Elegí el día
               </span>
               <div className="grid grid-cols-5 gap-2">
@@ -219,11 +219,11 @@ export default function ScheduleModal({
                           : "border-line bg-white/50 text-ink hover:border-ink/40"
                       )}
                     >
-                      <span className="text-[9px] font-bold uppercase tracking-wider opacity-60">
+                      <span className="text-[10.5px] font-bold uppercase tracking-wider opacity-60">
                         {day.weekday}
                       </span>
                       <span className="mt-0.5 text-lg font-extrabold leading-none">{day.day}</span>
-                      <span className="mt-0.5 text-[9px] uppercase opacity-60">{day.month}</span>
+                      <span className="mt-0.5 text-[10.5px] uppercase opacity-60">{day.month}</span>
                     </button>
                   );
                 })}
@@ -231,7 +231,7 @@ export default function ScheduleModal({
             </div>
 
             <div>
-              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+              <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.1em] text-muted">
                 Horario
               </span>
               <div className="flex flex-wrap gap-2">

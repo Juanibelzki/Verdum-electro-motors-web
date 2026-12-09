@@ -206,13 +206,13 @@ export default function Showroom({
                       )}
                     </button>
                   ) : (
-                    <span className="ml-auto rounded-full border border-white/20 bg-ink/20 px-2.5 py-1 text-[8.5px] font-semibold uppercase tracking-[0.14em] text-cream/70 backdrop-blur-md">
+                    <span className="ml-auto rounded-full border border-white/20 bg-ink/20 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-cream/70 backdrop-blur-md">
                       Ahora
                     </span>
                   )}
                 </div>
 
-                <span className="pointer-events-none absolute left-4 top-[4.8rem] z-20 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-ink/25 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-cream backdrop-blur-md">
+                <span className="pointer-events-none absolute left-4 top-[4.8rem] z-20 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-ink/25 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream backdrop-blur-md">
                   <MapPin className="h-3 w-3 text-lime" />
                   Av. Chacabuco 1725
                 </span>
@@ -239,7 +239,7 @@ export default function Showroom({
                 </button>
 
                 <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-white/15 bg-ink/45 p-4 backdrop-blur-md sm:p-5">
-                  <p className="font-serif text-[20px] italic leading-[1.15] tracking-[-0.01em] text-cream sm:text-[23px]">
+                  <p className="text-[18px] font-semibold leading-snug tracking-[-0.01em] text-cream sm:text-[20px]">
                     “No vendemos autos. Acompañamos decisiones.”
                   </p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3">
@@ -247,7 +247,7 @@ export default function Showroom({
                       <p className="text-[10.5px] font-semibold text-cream">
                         Familia Verdun
                       </p>
-                      <p className="mt-0.5 text-[8.5px] uppercase tracking-[0.14em] text-cream/50">
+                      <p className="mt-0.5 text-[10.5px] uppercase tracking-[0.1em] text-cream/50">
                         Verdun Automotores
                       </p>
                     </div>
@@ -281,13 +281,11 @@ export default function Showroom({
 
           <div>
             <Reveal>
-              <Eyebrow>02 — Showroom</Eyebrow>
-              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.05em] text-ink">
+              <Eyebrow>Showroom</Eyebrow>
+              <h2 className="mt-4 text-[clamp(2.1rem,4.4vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink">
                 Vení a conocerlo
                 <br className="hidden sm:block" /> en{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-forest">
-                  persona.
-                </span>
+                persona.
               </h2>
               <p className="mt-4 max-w-md text-[13.5px] leading-relaxed text-muted">
                 Sin turnos obligatorios, sin vendedores que te persiguen. Un espacio para ver,
@@ -305,7 +303,7 @@ export default function Showroom({
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <div>
-                        <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted">
+                        <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
                           {detail.label}
                         </p>
                         <p className="mt-0.5 text-[12px] font-semibold text-ink">{detail.value}</p>
@@ -390,13 +388,11 @@ export function Faq({ onSchedule }: { onSchedule: () => void }) {
         <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:h-fit">
             <Reveal>
-              <Eyebrow>07 — Preguntas frecuentes</Eyebrow>
-              <h2 className="mt-4 text-[clamp(2.05rem,4.2vw,3.3rem)] font-extrabold leading-[1.02] tracking-[-0.05em] text-ink">
+              <Eyebrow>Preguntas frecuentes</Eyebrow>
+              <h2 className="mt-4 text-[clamp(2.05rem,4.2vw,3.3rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink">
                 Todo lo que
                 <br className="hidden sm:block" /> querés{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-forest">
-                  saber.
-                </span>
+                saber.
               </h2>
               <p className="mt-4 max-w-sm text-[13px] leading-relaxed text-muted">
                 Si tu duda no está acá, escribinos. Respondemos de verdad, no con respuestas

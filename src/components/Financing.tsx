@@ -42,20 +42,15 @@ export default function Financing({ onSchedule }: { onSchedule: () => void }) {
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute -right-32 -top-40 h-[420px] w-[420px] rounded-full bg-forest blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-24 font-serif text-[220px] italic leading-none text-cream/[0.035] sm:text-[320px]">
-        v.
-      </div>
 
       <div className="relative mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-16">
           <div>
             <Reveal>
-              <Eyebrow light>03 — Financiamiento</Eyebrow>
-              <h2 className="mt-4 max-w-xl text-[clamp(2.2rem,4.5vw,3.7rem)] font-extrabold leading-[1.01] tracking-[-0.05em] text-cream">
+              <Eyebrow light>Financiamiento</Eyebrow>
+              <h2 className="mt-4 max-w-xl text-[clamp(2.2rem,4.5vw,3.7rem)] font-extrabold leading-[1.01] tracking-[-0.035em] text-cream">
                 Tu próximo auto, con{" "}
-                <span className="font-serif font-normal italic tracking-[-0.01em] text-lime">
-                  crédito prendario.
-                </span>
+                crédito prendario.
               </h2>
               <p className="mt-5 max-w-md text-[13.5px] leading-relaxed text-cream/55">
                 Financiamiento por crédito prendario con banco de hasta el 50% del valor del
@@ -78,10 +73,10 @@ export default function Financing({ onSchedule }: { onSchedule: () => void }) {
 
             <Reveal delay={140}>
               <div className="mt-9 border-l-2 border-lime/60 pl-5">
-                <p className="max-w-sm font-serif text-[21px] italic leading-snug text-cream/90">
+                <p className="max-w-sm text-[18px] font-semibold leading-snug text-cream/90">
                   “Financiamiento por crédito prendario, con banco y hasta el 50% del valor del vehículo.”
                 </p>
-                <p className="mt-2 text-[9.5px] font-bold uppercase tracking-[0.16em] text-cream/40">
+                <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream/40">
                   Verdun Automotores · Corrientes
                 </p>
               </div>
@@ -114,14 +109,14 @@ export default function Financing({ onSchedule }: { onSchedule: () => void }) {
             <div className="rounded-[1.75rem] border border-white/10 bg-paper p-5 text-ink shadow-[0_35px_90px_-35px_rgba(0,0,0,0.65)] sm:p-7">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <p className="text-[9.5px] font-bold uppercase tracking-[0.2em] text-muted">
+                  <p className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-muted">
                     Financiamiento bancario
                   </p>
                   <h3 className="mt-1.5 text-[22px] font-extrabold tracking-[-0.03em]">
                     Crédito prendario.
                   </h3>
                 </div>
-                <span className="rounded-full border border-forest/15 bg-lime/60 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-forest">
+                <span className="rounded-full border border-forest/15 bg-lime/60 px-3 py-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-forest">
                   Hasta 50%
                 </span>
               </div>
