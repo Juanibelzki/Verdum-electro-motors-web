@@ -7,6 +7,7 @@ import {
   ChristmasHeroGlow,
 } from "../christmas/ChristmasTheme";
 import { ArrowUpRight, Calendar, MapPin } from "./Icons";
+import { useInView } from "./ui";
 
 const FADE_MS = 1000;
 
@@ -24,6 +25,13 @@ export default function Hero({
   const [activeSceneId, setActiveSceneId] = useState<string | null>(null);
   const [failedIds, setFailedIds] = useState<string[]>([]);
   const [reduceMotion, setReduceMotion] = useState(false);
+  // Orientation of each video (true = vertical), known once its metadata loads.
+  const [portraitById, setPortraitById] = useState<Record<string, boolean>>({});
+  const [boxPortrait, setBoxPortrait] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(cardRef);
+  const inViewRef = useRef(inView);
+  inViewRef.current = inView;
   const videoRefs = useRef<Map<string, HTMLVideoElement>>(new Map());
   const activeSceneIdRef = useRef<string | null>(null);
   const previousSceneIdRef = useRef<string | null>(null);
@@ -36,10 +44,15 @@ export default function Hero({
 
   const failedSet = useMemo(() => new Set(failedIds), [failedIds]);
   const scenes = heroScenes;
-  const availableScenes = useMemo(
-    () => scenes.filter((scene) => !failedSet.has(scene.id)),
-    [scenes, failedSet]
-  );
+  const availableScenes = useMemo(() => {
+    const working = scenes.filter((scene) => !failedSet.has(scene.id));
+    // A vertical video in a horizontal box (or the reverse) gets cropped and blown up.
+    // Show only the ones that fit the box, unless none do.
+    const fitting = working.filter(
+      (scene) => portraitById[scene.id] === undefined || portraitById[scene.id] === boxPortrait
+    );
+    return fitting.length ? fitting : working;
+  }, [scenes, failedSet, portraitById, boxPortrait]);
   const activeIndex = activeSceneId
     ? availableScenes.findIndex((scene) => scene.id === activeSceneId)
     : 0;
@@ -98,7 +111,7 @@ export default function Hero({
       activeSceneIdRef.current = sceneId;
 
       const video = videoRefs.current.get(sceneId);
-      if (video) {
+      if (video && inViewRef.current) {
         try {
           video.currentTime = 0;
         } catch {
@@ -216,7 +229,22 @@ export default function Hero({
   }, [activeScene?.id]);
 
   useEffect(() => {
-    if (reduceMotion || !activeScene || activeScene.type === "image") return;
+    const card = cardRef.current;
+    if (!card || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      setBoxPortrait(height > width);
+    });
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) videoRefs.current.forEach((video) => video.pause());
+  }, [inView]);
+
+  useEffect(() => {
+    if (!inView || reduceMotion || !activeScene || activeScene.type === "image") return;
 
     const video = videoRefs.current.get(activeScene.id);
     if (!video) return;
@@ -249,7 +277,7 @@ export default function Hero({
     return () => {
       cancelled = true;
     };
-  }, [activeScene?.id, activeScene?.type, reduceMotion]);
+  }, [activeScene?.id, activeScene?.type, inView, reduceMotion]);
 
   useEffect(() => {
     clearAdvanceTimer();
@@ -336,7 +364,7 @@ export default function Hero({
       </div>
 
       <div className="relative mx-auto max-w-[1440px] px-5 pb-10 pt-5 sm:px-8 sm:pt-8 lg:px-10 lg:pb-14 lg:pt-10">
-        <div className="relative isolate flex min-h-[560px] flex-col overflow-hidden rounded-[1.75rem] border border-ink/10 bg-forest shadow-[0_45px_100px_-50px_rgba(20,36,30,0.75)] sm:min-h-[640px] sm:rounded-[2.25rem] lg:min-h-[760px] lg:rounded-[2.5rem]">
+        <div ref={cardRef} className="relative isolate flex min-h-[560px] flex-col overflow-hidden rounded-[1.75rem] bg-forest [transform:translateZ(0)] shadow-[0_45px_100px_-50px_rgba(20,36,30,0.75)] sm:min-h-[640px] sm:rounded-[2.25rem] lg:min-h-[760px] lg:rounded-[2.5rem]">
           {/* Media layer */}
           <div className="absolute inset-0" aria-hidden="true">
             {posterSrc && (
@@ -390,13 +418,21 @@ export default function Hero({
                           }}
                           src={scene.src}
                           poster={scene.poster}
-                          autoPlay={isActive && !failed}
+                          autoPlay={isActive && !failed && inView}
                           muted
                           loop={availableScenes.length === 1}
                           playsInline
                           disablePictureInPicture
                           preload={isActive || isNext ? "auto" : "metadata"}
                           onError={() => handleSceneError(scene.id)}
+                          onLoadedMetadata={(event) => {
+                            const { videoWidth, videoHeight } = event.currentTarget;
+                            if (!videoWidth || !videoHeight) return;
+                            const portrait = videoHeight > videoWidth;
+                            setPortraitById((current) =>
+                              current[scene.id] === portrait ? current : { ...current, [scene.id]: portrait }
+                            );
+                          }}
                           onEnded={() => {
                             if (isActive) goNext();
                           }}
@@ -404,7 +440,7 @@ export default function Hero({
                             // The browser can pause inline video on its own (power saving,
                             // tab switches). Keep the active scene playing.
                             const video = event.currentTarget;
-                            if (isActive && !failed && !video.ended && !document.hidden) {
+                            if (isActive && !failed && !video.ended && inViewRef.current) {
                               void event.currentTarget.play().catch(() => undefined);
                             }
                           }}
@@ -429,7 +465,7 @@ export default function Hero({
           {/* Content */}
           <div className="relative z-10 flex flex-1 flex-col justify-between gap-12 p-5 sm:p-8 lg:p-12">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <p className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cream/20 bg-ink/25 px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream backdrop-blur-md max-[359px]:gap-2 max-[359px]:px-3 max-[359px]:tracking-[0.1em]">
+              <p className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-cream/20 bg-ink/55 px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream max-[359px]:gap-2 max-[359px]:px-3 max-[359px]:tracking-[0.1em]">
                 <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" />
                 Concesionaria · Corrientes
               </p>
@@ -437,7 +473,7 @@ export default function Hero({
                 href="https://maps.google.com/?q=Av.+Chacabuco+1725,+Corrientes,+Argentina"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-ink/25 px-3.5 py-1.5 text-[10px] font-semibold text-cream/85 backdrop-blur-md transition hover:border-lime/60 hover:text-cream"
+                className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-ink/55 px-3.5 py-1.5 text-[10px] font-semibold text-cream/85 transition hover:border-lime/60 hover:text-cream"
               >
                 <MapPin className="h-3 w-3 text-lime" />
                 Av. Chacabuco 1725
@@ -471,7 +507,7 @@ export default function Hero({
                   <button
                     type="button"
                     onClick={onSchedule}
-                    className="group inline-flex items-center justify-center gap-3 rounded-full border border-cream/25 bg-cream/10 py-2 pl-2 pr-5 text-[13px] font-semibold text-cream backdrop-blur-md transition duration-300 hover:border-cream/45 hover:bg-cream/20"
+                    className="group inline-flex items-center justify-center gap-3 rounded-full border border-cream/25 bg-ink/45 py-2 pl-2 pr-5 text-[13px] font-semibold text-cream transition duration-300 hover:border-cream/45 hover:bg-ink/60"
                   >
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-cream text-ink shadow-sm transition duration-300 group-hover:bg-lime">
                       <Calendar className="h-4 w-4" />
@@ -486,7 +522,7 @@ export default function Hero({
                   type="button"
                   onClick={() => onViewCar(featuredCar)}
                   title={featuredCar.title}
-                  className="group hidden w-[270px] shrink-0 rounded-[1.2rem] border border-white/30 bg-cream/95 p-4 text-left shadow-2xl backdrop-blur-xl transition hover:bg-cream lg:block"
+                  className="group hidden w-[270px] shrink-0 rounded-[1.2rem] border border-white/30 bg-cream/95 p-4 text-left shadow-2xl transition hover:bg-cream lg:block"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -518,7 +554,7 @@ export default function Hero({
               ) : (
                 <a
                   href="#vehiculos"
-                  className="group hidden w-[270px] shrink-0 rounded-[1.2rem] border border-white/30 bg-cream/95 p-4 text-left shadow-2xl backdrop-blur-xl transition hover:bg-cream lg:block"
+                  className="group hidden w-[270px] shrink-0 rounded-[1.2rem] border border-white/30 bg-cream/95 p-4 text-left shadow-2xl transition hover:bg-cream lg:block"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -565,7 +601,7 @@ export default function Hero({
                 </div>
               </div>
 
-              {!reduceMotion && availableScenes.length > 0 && (
+              {!reduceMotion && availableScenes.length > 1 && (
                 <div className="flex items-center gap-2" role="group" aria-label="Escenas del hero">
                   {availableScenes.map((scene, index) => (
                     <button

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type SyntheticEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import type { ShowroomStory } from "../data/showroomStories";
 import { cn } from "../utils/cn";
 import {
@@ -15,7 +15,7 @@ import {
   VolumeX,
   Whatsapp,
 } from "./Icons";
-import { Eyebrow, Reveal } from "./ui";
+import { Eyebrow, Reveal, useInView } from "./ui";
 
 const details = [
   {
@@ -52,6 +52,16 @@ export default function Showroom({
   const [muted, setMuted] = useState(true);
   const count = stories.length;
   const activeStory = stories[storyIndex] ?? stories[0];
+  const storyFrameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const inView = useInView(storyFrameRef);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView) void video.play().catch(() => undefined);
+    else video.pause();
+  }, [inView, activeStory?.id]);
 
   const goNext = useCallback(() => {
     if (!count) return;
@@ -120,7 +130,7 @@ export default function Showroom({
         <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16">
           <Reveal>
             <div className="relative mx-auto w-full max-w-[420px]">
-              <div className="group/story relative aspect-[9/16] w-full overflow-hidden rounded-[1.75rem] border border-line bg-sand shadow-[0_30px_70px_-45px_rgba(20,36,30,0.65)]">
+              <div ref={storyFrameRef} className="group/story relative aspect-[9/16] w-full overflow-hidden rounded-[1.75rem] border border-line bg-sand shadow-[0_30px_70px_-45px_rgba(20,36,30,0.65)]">
                 {activeStory ? (
                   activeStory.type === "image" ? (
                     <img
@@ -134,10 +144,12 @@ export default function Showroom({
                       key={activeStory.id}
                       src={activeStory.src}
                       poster={activeStory.poster}
-                      autoPlay
+                      autoPlay={inView}
+                      preload={inView ? "auto" : "metadata"}
                       ref={(element) => {
                         // iOS needs the muted attribute, which React does not write.
                         if (element) element.defaultMuted = true;
+                        videoRef.current = element;
                       }}
                       muted={muted}
                       playsInline
