@@ -15,7 +15,7 @@ import {
   VolumeX,
   Whatsapp,
 } from "./Icons";
-import { Eyebrow, Reveal, useInView } from "./ui";
+import { Eyebrow, Reveal, pauseVideo, playVideo, useInView } from "./ui";
 
 const details = [
   {
@@ -59,8 +59,8 @@ export default function Showroom({
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (inView) void video.play().catch(() => undefined);
-    else video.pause();
+    if (inView) playVideo(video);
+    else pauseVideo(video);
   }, [inView, activeStory?.id]);
 
   const goNext = useCallback(() => {
@@ -140,6 +140,15 @@ export default function Showroom({
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   ) : (
+                    <>
+                    {activeStory.poster && (
+                      <img
+                        key={`${activeStory.id}-poster`}
+                        src={activeStory.poster}
+                        alt=""
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
                     <video
                       key={activeStory.id}
                       src={activeStory.src}
@@ -156,8 +165,12 @@ export default function Showroom({
                       loop={count === 1}
                       onTimeUpdate={handleTimeUpdate}
                       onEnded={goNext}
-                      className="absolute inset-0 h-full w-full object-cover"
+                      onPlaying={(event) => {
+                        event.currentTarget.dataset.playing = "1";
+                      }}
+                      className="bg-video absolute inset-0 h-full w-full object-cover"
                     />
+                    </>
                   )
                 ) : (
                   <div className="absolute inset-0 bg-forest" />

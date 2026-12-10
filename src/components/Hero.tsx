@@ -7,7 +7,7 @@ import {
   ChristmasHeroGlow,
 } from "../christmas/ChristmasTheme";
 import { ArrowUpRight, Calendar, MapPin } from "./Icons";
-import { useInView } from "./ui";
+import { pauseVideo, playVideo, useInView } from "./ui";
 
 const FADE_MS = 1000;
 
@@ -117,7 +117,7 @@ export default function Hero({
         } catch {
           // The video may not have metadata yet.
         }
-        void video.play().catch(() => undefined);
+        playVideo(video);
       }
 
       setActiveSceneId(sceneId);
@@ -165,7 +165,8 @@ export default function Hero({
 
   const handleSceneError = useCallback(
     (sceneId: string) => {
-      videoRefs.current.get(sceneId)?.pause();
+      const failedVideo = videoRefs.current.get(sceneId);
+      if (failedVideo) pauseVideo(failedVideo);
 
       setFailedIds((current) =>
         current.includes(sceneId) ? current : [...current, sceneId]
@@ -240,7 +241,7 @@ export default function Hero({
   }, []);
 
   useEffect(() => {
-    if (!inView) videoRefs.current.forEach((video) => video.pause());
+    if (!inView) videoRefs.current.forEach(pauseVideo);
   }, [inView]);
 
   useEffect(() => {
@@ -261,7 +262,7 @@ export default function Hero({
         // Metadata may not be ready yet; starting at 0 is fine.
       }
 
-      void video.play().catch(() => undefined);
+      playVideo(video);
     };
 
     if (video.readyState >= 2) {
@@ -319,7 +320,7 @@ export default function Hero({
     const previousId = previousSceneIdRef.current;
 
     videoRefs.current.forEach((video, id) => {
-      if (id !== activeId && id !== previousId) video.pause();
+      if (id !== activeId && id !== previousId) pauseVideo(video);
     });
 
     if (previousId && previousId !== activeId) {
@@ -327,7 +328,7 @@ export default function Hero({
       if (previous) {
         pauseTimerRef.current = window.setTimeout(() => {
           if (activeSceneIdRef.current !== previousId) {
-            previous.pause();
+            pauseVideo(previous);
             try {
               previous.currentTime = 0;
             } catch {
@@ -347,7 +348,7 @@ export default function Hero({
     () => () => {
       clearAdvanceTimer();
       clearPauseTimer();
-      videoRefs.current.forEach((video) => video.pause());
+      videoRefs.current.forEach(pauseVideo);
     },
     [clearAdvanceTimer, clearPauseTimer]
   );
@@ -411,6 +412,7 @@ export default function Hero({
                             if (element) {
                               // React sets `muted` as a property only; iOS needs the attribute to autoplay.
                               element.defaultMuted = true;
+                              element.muted = true;
                               videoRefs.current.set(scene.id, element);
                             } else {
                               videoRefs.current.delete(scene.id);
@@ -433,6 +435,9 @@ export default function Hero({
                               current[scene.id] === portrait ? current : { ...current, [scene.id]: portrait }
                             );
                           }}
+                          onPlaying={(event) => {
+                            event.currentTarget.dataset.playing = "1";
+                          }}
                           onEnded={() => {
                             if (isActive) goNext();
                           }}
@@ -440,12 +445,18 @@ export default function Hero({
                             // The browser can pause inline video on its own (power saving,
                             // tab switches). Keep the active scene playing.
                             const video = event.currentTarget;
-                            if (isActive && !failed && !video.ended && inViewRef.current) {
-                              void event.currentTarget.play().catch(() => undefined);
+                            if (
+                              isActive &&
+                              !failed &&
+                              !video.ended &&
+                              inViewRef.current &&
+                              video.dataset.wantPlay !== "0"
+                            ) {
+                              playVideo(video);
                             }
                           }}
                           style={{ objectPosition }}
-                          className={`absolute inset-0 h-full w-full object-cover ${
+                          className={`bg-video absolute inset-0 h-full w-full object-cover ${
                             failed ? "opacity-0" : ""
                           }`}
                         />

@@ -278,3 +278,17 @@ body::before {
     animation: none;
   }
 }
+
+/* Background videos: never show the browser's play button (iOS low power mode, blocked
+   autoplay). The poster image underneath stays visible until the video really plays. */
+.bg-video:not([data-playing]) {
+  opacity: 0;
+}
+
+.bg-video::-webkit-media-controls,
+.bg-video::-webkit-media-controls-panel,
+.bg-video::-webkit-media-controls-overlay-play-button,
+.bg-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
