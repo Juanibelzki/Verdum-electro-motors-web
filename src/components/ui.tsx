@@ -1,8 +1,30 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { ChristmasHat } from "../christmas/ChristmasTheme";
 import { cn } from "../utils/cn";
 import { Star, X } from "./Icons";
+
+/** True while the element is on screen and the tab is visible: lets videos stop decoding off screen. */
+export function useInView(ref: RefObject<Element | null>): boolean {
+  const [onScreen, setOnScreen] = useState(true);
+  const [tabVisible, setTabVisible] = useState(true);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [ref]);
+
+  useEffect(() => {
+    const update = () => setTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+
+  return onScreen && tabVisible;
+}
 
 export function Reveal({
   children,
