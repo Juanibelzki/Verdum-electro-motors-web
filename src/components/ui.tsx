@@ -4,6 +4,30 @@ import { ChristmasHat } from "../christmas/ChristmasTheme";
 import { cn } from "../utils/cn";
 import { Star, X } from "./Icons";
 
+/**
+ * Plays a muted background video. If the browser blocks autoplay (iOS low power mode,
+ * data saver), it tries again on the visitor's first tap, click or key press.
+ */
+export function playVideo(video: HTMLVideoElement) {
+  video.dataset.wantPlay = "1";
+  void video.play().catch(() => {
+    const retry = () => {
+      if (video.isConnected && video.dataset.wantPlay === "1" && video.paused) {
+        void video.play().catch(() => undefined);
+      }
+    };
+    for (const type of ["pointerdown", "touchend", "keydown"]) {
+      document.addEventListener(type, retry, { once: true, capture: true, passive: true });
+    }
+  });
+}
+
+/** Pauses on purpose, so a pending retry from playVideo does not restart it. */
+export function pauseVideo(video: HTMLVideoElement) {
+  video.dataset.wantPlay = "0";
+  video.pause();
+}
+
 /** True while the element is on screen and the tab is visible: lets videos stop decoding off screen. */
 export function useInView(ref: RefObject<Element | null>): boolean {
   const [onScreen, setOnScreen] = useState(true);
