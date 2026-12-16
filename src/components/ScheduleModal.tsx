@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { trackConsulta } from "../data/consultas";
 import { formatKm, whatsappLink, type Car } from "../data/cars";
 import { cn } from "../utils/cn";
 import { ArrowUpRight, Calendar, Check, Clock, Whatsapp } from "./Icons";
@@ -88,6 +89,7 @@ export default function ScheduleModal({
     setError("");
     setSentLink(url);
     setSubmitted(true);
+    trackConsulta("agendar-visita");
     window.open(url, "_blank", "noopener,noreferrer");
   };
 

@@ -584,3 +584,17 @@ export const formatDateTime = (value: string | null) => {
     timeStyle: "short",
   }).format(date);
 };
+
+export type Consulta = {
+  origen: string;
+  auto_slug: string | null;
+  created_at: string;
+};
+
+/** Clics en WhatsApp de los últimos 30 días (tabla "consultas"). */
+export async function fetchConsultas(): Promise<Consulta[]> {
+  const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  return request<Consulta[]>(
+    `consultas?select=origen,auto_slug,created_at&created_at=gte.${encodeURIComponent(since)}&order=created_at.desc&limit=5000`
+  );
+}

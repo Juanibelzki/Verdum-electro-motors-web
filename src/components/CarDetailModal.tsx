@@ -70,7 +70,14 @@ export default function CarDetailModal({
   return (
     <Modal open onClose={onClose} label={car.title} className="sm:max-w-4xl">
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="relative h-[230px] w-full overflow-hidden bg-forest sm:h-[320px]">
+        <div className="relative aspect-square max-h-[62vh] w-full overflow-hidden bg-forest sm:aspect-[3/2]">
+          {/* Foto entera (también las verticales) sobre un fondo borroso de sí misma. */}
+          <img
+            src={photo}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
+          />
           <img
             src={photo}
             alt={car.title}
@@ -78,9 +85,8 @@ export default function CarDetailModal({
               event.currentTarget.onerror = null;
               event.currentTarget.src = FALLBACK_CAR_IMAGE;
             }}
-            className="h-full w-full object-cover"
+            className="relative h-full w-full object-contain"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
 
           {photos.length > 1 && (
             <>
@@ -88,7 +94,7 @@ export default function CarDetailModal({
                 type="button"
                 onClick={() => changePhoto(-1)}
                 aria-label="Foto anterior"
-                className="absolute left-3 top-1/2 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ink/40 text-cream backdrop-blur-md transition hover:bg-ink/70 sm:grid"
+                className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ink/40 text-cream backdrop-blur-md transition hover:bg-ink/70"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -96,7 +102,7 @@ export default function CarDetailModal({
                 type="button"
                 onClick={() => changePhoto(1)}
                 aria-label="Foto siguiente"
-                className="absolute right-3 top-1/2 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ink/40 text-cream backdrop-blur-md transition hover:bg-ink/70 sm:grid"
+                className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/25 bg-ink/40 text-cream backdrop-blur-md transition hover:bg-ink/70"
               >
                 <ArrowRight className="h-4 w-4" />
               </button>
@@ -106,28 +112,6 @@ export default function CarDetailModal({
             </>
           )}
 
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-ink">
-                {car.condition}
-              </span>
-              <span className="rounded-full border border-white/25 bg-ink/25 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-cream backdrop-blur">
-                {car.category}
-              </span>
-              {car.featured && (
-                <span className="rounded-full border border-lime/40 bg-lime/15 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-lime backdrop-blur">
-                  Destacado
-                </span>
-              )}
-            </div>
-            <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-cream/60">
-              {car.brand}
-            </p>
-            <h2 className="mt-1 text-[26px] font-extrabold leading-tight tracking-[-0.04em] text-cream sm:text-[34px]">
-              {car.model}
-            </h2>
-            <p className="mt-0.5 text-[12px] font-medium text-cream/70">{car.version}</p>
-          </div>
         </div>
 
         {photos.length > 1 && (
@@ -159,6 +143,29 @@ export default function CarDetailModal({
             ))}
           </div>
         )}
+
+        <div className="px-5 pt-5 sm:px-7 sm:pt-7">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-ink">
+              {car.condition}
+            </span>
+            <span className="rounded-full border border-line bg-cream px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-moss">
+              {car.category}
+            </span>
+            {car.featured && (
+              <span className="rounded-full border border-forest/20 bg-lime/30 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-forest">
+                Destacado
+              </span>
+            )}
+          </div>
+          <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
+            {car.brand}
+          </p>
+          <h2 className="mt-1 text-[26px] font-extrabold leading-tight tracking-[-0.04em] text-ink sm:text-[34px]">
+            {car.model}
+          </h2>
+          <p className="mt-0.5 text-[12px] font-medium text-moss">{car.version}</p>
+        </div>
 
         <div className="grid gap-8 p-5 sm:grid-cols-[1.25fr_0.75fr] sm:p-7">
           <div className="order-2 sm:order-1">
@@ -284,6 +291,25 @@ export default function CarDetailModal({
             </a>
           </aside>
         </div>
+      </div>
+
+      {/* La foto ocupa más lugar: el botón de consulta queda siempre a mano. */}
+      <div className="flex items-center gap-3 border-t border-line/70 bg-paper px-4 py-3 sm:px-7">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-extrabold tracking-tight text-ink">
+            {car.title}
+          </p>
+          <p className="truncate text-[11px] text-muted">{car.priceLabel}</p>
+        </div>
+        <a
+          href={whatsappLink(car.whatsappMsg)}
+          target="_blank"
+          rel="noreferrer"
+          className="flex shrink-0 items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-[12px] font-bold text-ink transition hover:bg-lime-soft"
+        >
+          <Whatsapp className="h-4 w-4" />
+          Consultar
+        </a>
       </div>
     </Modal>
   );

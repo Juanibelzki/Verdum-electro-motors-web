@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { cn } from "../utils/cn";
 import {
   ArrowUpRight,
@@ -12,14 +12,17 @@ import {
   ShieldCheck,
   Star,
   Tag,
+  Whatsapp,
 } from "../components/Icons";
 import {
   categoryFor,
+  fetchConsultas,
   vehicleCover,
   vehiclePriceLabel,
   vehicleTitle,
   type AdminCategory,
   type AdminVehicle,
+  type Consulta,
 } from "./stockApi";
 
 type OverviewPanelProps = {
@@ -164,6 +167,37 @@ export default function OverviewPanel({
     .sort((a, b) => b.count - a.count);
   const maxCategoryCount = Math.max(1, ...categoryCounts.map((item) => item.count));
 
+  const [consultas, setConsultas] = useState<Consulta[] | null>(null);
+  const [consultasError, setConsultasError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchConsultas()
+      .then((rows) => active && setConsultas(rows))
+      .catch((cause: unknown) => {
+        if (!active) return;
+        setConsultasError(
+          cause instanceof Error ? cause.message : "No se pudieron cargar."
+        );
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const topCars = Object.entries(
+    (consultas ?? []).reduce<Record<string, number>>((acc, row) => {
+      if (row.auto_slug) acc[row.auto_slug] = (acc[row.auto_slug] ?? 0) + 1;
+      return acc;
+    }, {})
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5)
+    .map(([slug, count]) => {
+      const vehicle = vehicles.find((item) => item.slug === slug);
+      return { slug, count, title: vehicle ? vehicleTitle(vehicle) : slug };
+    });
+
   const recent = [...vehicles]
     .sort((a, b) => (b.created_at ?? "").localeCompare(a.created_at ?? ""))
     .slice(0, 5);
@@ -271,6 +305,43 @@ export default function OverviewPanel({
 
       <div className="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1.3fr)_minmax(320px,0.7fr)]">
         <div className="min-w-0 space-y-5">
+          <SectionCard title="Consultas por WhatsApp · últimos 30 días">
+            {consultasError ? (
+              <p className="mt-4 text-[12px] text-red-700">{consultasError}</p>
+            ) : (
+              <div className="mt-4">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-cream text-forest">
+                    <Whatsapp className="h-4 w-4" />
+                  </span>
+                  <p className="text-[32px] font-extrabold leading-none tracking-[-0.055em] text-ink">
+                    {consultas == null ? "—" : consultas.length}
+                  </p>
+                  <p className="text-[11px] leading-snug text-muted">
+                    personas tocaron un botón de WhatsApp en el sitio
+                  </p>
+                </div>
+                {topCars.length > 0 && (
+                  <div className="mt-4 divide-y divide-line/70">
+                    {topCars.map((car) => (
+                      <div
+                        key={car.slug}
+                        className="flex items-center justify-between gap-3 py-2 text-[12px]"
+                      >
+                        <span className="truncate font-semibold text-ink">
+                          {car.title}
+                        </span>
+                        <span className="shrink-0 text-muted">
+                          {car.count} {car.count === 1 ? "consulta" : "consultas"}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </SectionCard>
+
           <SectionCard
             title="Stock por categoría"
             action={<LinkButton onClick={() => onNavigate("stock")}>Ver stock</LinkButton>}
