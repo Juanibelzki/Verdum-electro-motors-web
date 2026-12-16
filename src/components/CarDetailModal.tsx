@@ -68,9 +68,16 @@ export default function CarDetailModal({
   };
 
   return (
-    <Modal open onClose={onClose} label={car.title} className="sm:max-w-4xl">
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="relative aspect-square max-h-[62vh] w-full overflow-hidden bg-forest sm:aspect-[3/2]">
+    <Modal
+      open
+      onClose={onClose}
+      label={car.title}
+      className="sm:max-w-4xl lg:h-[92vh] lg:max-h-[92vh] lg:max-w-[1400px]"
+    >
+      {/* En escritorio: la foto ocupa todo el alto a la izquierda y los datos van en una columna a la derecha. */}
+      <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:overflow-hidden">
+        <div className="flex flex-col bg-ink lg:min-h-0">
+        <div className="relative aspect-square max-h-[62vh] w-full overflow-hidden bg-forest sm:aspect-[3/2] lg:aspect-auto lg:max-h-none lg:min-h-0 lg:flex-1">
           {/* Foto entera (también las verticales) sobre un fondo borroso de sí misma. */}
           <img
             src={photo}
@@ -143,8 +150,10 @@ export default function CarDetailModal({
             ))}
           </div>
         )}
+        </div>
 
-        <div className="px-5 pt-5 sm:px-7 sm:pt-7">
+        <div className="lg:min-h-0 lg:overflow-y-auto">
+        <div className="px-5 pt-5 sm:px-7 sm:pt-7 lg:px-6 lg:pr-16">
           <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.1em] text-ink">
               {car.condition}
@@ -167,8 +176,8 @@ export default function CarDetailModal({
           <p className="mt-0.5 text-[12px] font-medium text-moss">{car.version}</p>
         </div>
 
-        <div className="grid gap-8 p-5 sm:grid-cols-[1.25fr_0.75fr] sm:p-7">
-          <div className="order-2 sm:order-1">
+        <div className="grid gap-8 p-5 sm:grid-cols-[1.25fr_0.75fr] sm:p-7 lg:grid-cols-1 lg:gap-6 lg:p-6">
+          <div className="order-2 sm:order-1 lg:order-2">
             {car.tagline && !car.description.startsWith(car.tagline) && (
               <p className="text-[13px] leading-relaxed text-moss">{car.tagline}</p>
             )}
@@ -216,7 +225,7 @@ export default function CarDetailModal({
                     {car.features.length} ítems
                   </span>
                 </div>
-                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
                   {car.features.map((feature) => (
                     <li
                       key={feature}
@@ -241,7 +250,7 @@ export default function CarDetailModal({
             </div>
           </div>
 
-          <aside className="order-1 h-fit rounded-2xl border border-line/80 bg-cream/60 p-5 sm:order-2 sm:sticky sm:top-0">
+          <aside className="order-1 h-fit rounded-2xl border border-line/80 bg-cream/60 p-5 sm:order-2 sm:sticky sm:top-0 lg:static lg:order-1">
             <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">Precio</p>
             <p className="mt-1 text-[27px] font-extrabold leading-none tracking-[-0.04em] text-ink">
               {formatPrice(car.price)}
@@ -291,10 +300,11 @@ export default function CarDetailModal({
             </a>
           </aside>
         </div>
+        </div>
       </div>
 
-      {/* La foto ocupa más lugar: el botón de consulta queda siempre a mano. */}
-      <div className="flex items-center gap-3 border-t border-line/70 bg-paper px-4 py-3 sm:px-7">
+      {/* Celular y tablet: el botón de consulta queda siempre a mano bajo la foto grande. */}
+      <div className="flex items-center gap-3 border-t border-line/70 bg-paper px-4 py-3 sm:px-7 lg:hidden">
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-extrabold tracking-tight text-ink">
             {car.title}
