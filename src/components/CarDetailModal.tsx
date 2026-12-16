@@ -72,19 +72,13 @@ export default function CarDetailModal({
       open
       onClose={onClose}
       label={car.title}
-      className="sm:max-w-4xl lg:h-[92vh] lg:max-h-[92vh] lg:max-w-[1400px]"
+      className="sm:max-w-4xl lg:h-[92vh] lg:max-h-[92vh] lg:w-auto lg:max-w-none"
     >
       {/* En escritorio: la foto ocupa todo el alto a la izquierda y los datos van en una columna a la derecha. */}
-      <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:overflow-hidden">
-        <div className="flex flex-col bg-ink lg:min-h-0">
-        <div className="relative aspect-square max-h-[62vh] w-full overflow-hidden bg-forest sm:aspect-[3/2] lg:aspect-auto lg:max-h-none lg:min-h-0 lg:flex-1">
-          {/* Foto entera (también las verticales) sobre un fondo borroso de sí misma. */}
-          <img
-            src={photo}
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
-          />
+      <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[auto_400px] lg:overflow-hidden">
+        <div className="flex flex-col bg-ink lg:min-h-0 lg:w-[min(calc((92vh-81px)*0.8),calc(100vw-448px))]">
+        <div className="relative aspect-[4/5] max-h-[62vh] w-full overflow-hidden bg-forest lg:aspect-auto lg:max-h-none lg:min-h-0 lg:flex-1">
+          {/* Las fotos del stock son verticales (3:4 o 4:5): el recuadro tiene esa forma y la foto lo llena. */}
           <img
             src={photo}
             alt={car.title}
@@ -92,7 +86,7 @@ export default function CarDetailModal({
               event.currentTarget.onerror = null;
               event.currentTarget.src = FALLBACK_CAR_IMAGE;
             }}
-            className="relative h-full w-full object-contain"
+            className="h-full w-full object-cover"
           />
 
           {photos.length > 1 && (
