@@ -6,6 +6,7 @@ import {
   type DragEvent,
   type FormEvent,
 } from "react";
+import { trackConsulta } from "../data/consultas";
 import { whatsappLink } from "../data/cars";
 import {
   MAX_TASACION_PHOTOS,
@@ -241,6 +242,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
     setSent(true);
     submittingRef.current = false;
 
+    trackConsulta("vender-auto");
     window.open(link, "_blank", "noopener,noreferrer");
   };
 

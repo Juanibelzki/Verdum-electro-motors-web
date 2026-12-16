@@ -40,6 +40,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/auto/:slug",
+      "destination": "/index.html"
+    },
+    {
       "source": "/admin/:path*",
       "destination": "/index.html"
     }
