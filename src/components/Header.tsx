@@ -24,28 +24,6 @@ export default function Header({ onSchedule }: { onSchedule: () => void }) {
 
   return (
     <>
-      <div className="bg-ink text-cream">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-2.5 lg:px-10">
-          <p className="flex items-center gap-2 text-[10px] font-medium tracking-wide text-cream/80 sm:text-[11px]">
-            <span className="pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-lime" />
-            Showroom
-            <span className="hidden sm:inline">· Lun a Sáb</span>
-          </p>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <p className="hidden items-center gap-1.5 text-[11px] text-cream/65 md:flex">
-              <span className="font-semibold text-lime">Financiamiento</span> por crédito prendario · hasta 50%
-            </p>
-            <a
-              href="tel:+5493795300020"
-              className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide transition hover:text-lime"
-            >
-              <Phone className="h-3 w-3" />
-              +54 9 3795-300020
-            </a>
-          </div>
-        </div>
-      </div>
-
       <header className="sticky top-0 z-50">
         <div
           className={cn(
