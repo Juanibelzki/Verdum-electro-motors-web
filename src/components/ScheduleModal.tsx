@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { trackConsulta } from "../data/consultas";
+import { sendLead } from "../data/leads";
 import { formatKm, whatsappLink, type Car } from "../data/cars";
 import { cn } from "../utils/cn";
 import { ArrowUpRight, Calendar, Check, Clock, Whatsapp } from "./Icons";
@@ -90,6 +91,14 @@ export default function ScheduleModal({
     setSentLink(url);
     setSubmitted(true);
     trackConsulta("agendar-visita");
+    sendLead({
+      form: "visita",
+      name,
+      phone,
+      email,
+      detail: vehicle,
+      when: `${selectedDay.weekday} ${selectedDay.day} ${selectedDay.month} · ${time} h`,
+    });
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -314,8 +323,8 @@ export default function ScheduleModal({
 
             <div className="flex flex-col gap-3 border-t border-line/70 pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-[260px] text-[10px] leading-relaxed text-muted">
-                Al confirmar se abre WhatsApp con tu consulta prearmada. Tus datos no se
-                comparten con terceros.
+                Al confirmar se abre WhatsApp con tu consulta prearmada. Guardamos tus datos
+                solo para contactarte y no se comparten con terceros.
               </p>
               <button
                 type="submit"

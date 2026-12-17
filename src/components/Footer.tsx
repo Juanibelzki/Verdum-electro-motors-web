@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { trackConsulta } from "../data/consultas";
+import { sendLead } from "../data/leads";
 import { whatsappLink } from "../data/cars";
 import {
   ArrowUpRight,
@@ -53,6 +54,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
     setSentLink(url);
     setSubscribed(true);
     trackConsulta("footer-form");
+    sendLead({ form: "novedades", email });
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -225,8 +227,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
               </form>
             )}
             <p className="mt-2.5 text-[9px] leading-relaxed text-cream/30">
-              Al suscribirte aceptás nuestra política de privacidad. Podés darte de baja cuando
-              quieras.
+              Guardamos tus datos solo para contactarte. Podés darte de baja cuando quieras.
             </p>
           </div>
         </div>
