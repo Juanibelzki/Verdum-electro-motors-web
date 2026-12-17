@@ -189,7 +189,7 @@ const headers = supabaseHeaders({ Accept: "application/json" });
 
 async function rest<T>(path: string): Promise<T> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 15000);
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
       headers,
@@ -201,7 +201,7 @@ async function rest<T>(path: string): Promise<T> {
     }
     return (await response.json()) as T;
   } finally {
-    window.clearTimeout(timer);
+    clearTimeout(timer);
   }
 }
 
