@@ -8,6 +8,8 @@ import {
 } from "react";
 import { trackConsulta } from "../data/consultas";
 import { whatsappLink } from "../data/cars";
+import { honeypotValue, sendLead } from "../data/leads";
+import { trackLead } from "../data/tracking";
 import {
   MAX_TASACION_PHOTOS,
   MAX_TASACION_PHOTO_BYTES,
@@ -15,7 +17,7 @@ import {
   TASACION_MIN_YEAR,
 } from "../data/tasacion";
 import { ArrowUpRight, Camera, Check, Sparkles, Whatsapp, X } from "./Icons";
-import { Eyebrow, Reveal } from "./ui";
+import { Eyebrow, HoneypotField, Reveal } from "./ui";
 
 const inputClass =
   "w-full rounded-xl border border-line bg-white/65 px-3.5 py-3 text-[12.5px] font-medium text-ink placeholder:text-muted/50 transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/10 disabled:cursor-not-allowed disabled:opacity-60";
@@ -51,7 +53,7 @@ const statusClasses = (tone: Status["tone"]) =>
     : "border-forest/20 bg-forest/5 text-forest";
 
 export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
-  const [form, setForm] = useState({ brand: "", model: "", year: "", km: "" });
+  const [form, setForm] = useState({ name: "", phone: "", brand: "", model: "", year: "", km: "" });
   const [photos, setPhotos] = useState<PhotoDraft[]>([]);
   const [status, setStatus] = useState<Status | null>(null);
   const [sent, setSent] = useState(false);
@@ -148,7 +150,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
   const reset = () => {
     submittingRef.current = false;
     photos.forEach((photo) => URL.revokeObjectURL(photo.preview));
-    setForm({ brand: "", model: "", year: "", km: "" });
+    setForm({ name: "", phone: "", brand: "", model: "", year: "", km: "" });
     setPhotos([]);
     setStatus(null);
     setSent(false);
@@ -164,7 +166,15 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
     const year = form.year;
     const kmNumber = Number(form.km);
 
-    if (!brand || !model || !year || !form.km.trim()) return;
+    const name = form.name.trim();
+    const phone = form.phone.trim();
+
+    if (!name || !brand || !model || !year || !form.km.trim()) return;
+
+    if (phone.replace(/\D/g, "").length < 7) {
+      setStatus({ tone: "error", text: "Revisá tu teléfono: lo necesitamos para mandarte la tasación." });
+      return;
+    }
 
     if (Number(year) < TASACION_MIN_YEAR) {
       setStatus({
@@ -191,6 +201,8 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
 
     const messageLines = [
       "Hola Verdun, quiero entregar mi auto como parte de pago.",
+      `Nombre: ${name}`,
+      `Teléfono: ${phone}`,
       `Marca: ${brand}`,
       `Modelo: ${model}`,
       `Año: ${year}`,
@@ -202,6 +214,16 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
     }
 
     const message = messageLines.join("\n");
+    trackLead("tasacion");
+    sendLead({
+      form: "tasacion",
+      website: honeypotValue(event.currentTarget),
+      name,
+      phone,
+      detail: `${brand} ${model} ${year} · ${kmNumber.toLocaleString("es-AR")} km${
+        photos.length ? ` · ${photos.length} foto(s) por WhatsApp` : ""
+      }`,
+    });
     const link = whatsappLink(message);
     setSentLink(link);
 
@@ -359,6 +381,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit}>
+                    <HoneypotField />
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
@@ -378,6 +401,36 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                     </p>
 
                     <div className="mt-5 grid grid-cols-2 gap-3">
+                      <div>
+                        <label htmlFor="sell-name" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">
+                          Tu nombre
+                        </label>
+                        <input
+                          id="sell-name"
+                          className={inputClass}
+                          placeholder="Ej. Ana Pérez"
+                          autoComplete="name"
+                          value={form.name}
+                          onChange={(event) => update("name", event.target.value)}
+                          required
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="sell-phone" className="mb-1.5 block text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted">
+                          Tu WhatsApp
+                        </label>
+                        <input
+                          id="sell-phone"
+                          className={inputClass}
+                          placeholder="Ej. 3794 123456"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={form.phone}
+                          onChange={(event) => update("phone", event.target.value)}
+                          required
+                        />
+                      </div>
                       <div>
                         <label
                           htmlFor="sell-brand"
@@ -571,7 +624,8 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                     <p className="mt-2.5 text-center text-[8.5px] leading-relaxed text-muted">
                       {photos.length
                         ? "Al enviar se abre WhatsApp con los datos de tu auto y podés adjuntar las fotos en el chat. La tasación se confirma con una revisión en el showroom."
-                        : "Al enviar preparamos el mensaje con los datos de tu auto. La tasación se confirma con una revisión en el showroom."}
+                        : "Al enviar preparamos el mensaje con los datos de tu auto. La tasación se confirma con una revisión en el showroom."}{" "}
+                      Guardamos tus datos solo para contactarte.
                     </p>
                   </form>
                 )}

@@ -50,6 +50,21 @@ export function useInView(ref: RefObject<Element | null>): boolean {
   return onScreen && tabVisible;
 }
 
+/** Campo trampa: invisible y fuera del tabulado; solo lo completan los bots. */
+export function HoneypotField() {
+  return (
+    <input
+      type="text"
+      name="website"
+      tabIndex={-1}
+      autoComplete="off"
+      aria-hidden="true"
+      defaultValue=""
+      className="pointer-events-none absolute -left-[9999px] h-px w-px opacity-0"
+    />
+  );
+}
+
 export function Reveal({
   children,
   className,
