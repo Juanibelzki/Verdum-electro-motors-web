@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { trackConsulta } from "../data/consultas";
-import { sendLead } from "../data/leads";
+import { honeypotValue, sendLead } from "../data/leads";
 import { trackLead } from "../data/tracking";
 import { whatsappLink } from "../data/cars";
 import {
@@ -13,7 +13,7 @@ import {
   Phone,
   Whatsapp,
 } from "./Icons";
-import { Eyebrow, Logo } from "./ui";
+import { Eyebrow, HoneypotField, Logo } from "./ui";
 
 const exploreLinks = [
   { label: "Vehículos", href: "#vehiculos" },
@@ -56,7 +56,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
     setSubscribed(true);
     trackConsulta("footer-form");
     trackLead("novedades");
-    sendLead({ form: "novedades", email });
+    sendLead({ form: "novedades", email, website: honeypotValue(event.currentTarget) });
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -207,6 +207,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
                 onSubmit={subscribe}
                 className="mt-4 flex items-center gap-1 rounded-full border border-cream/20 bg-cream/[0.06] p-1 transition focus-within:border-lime/60"
               >
+                <HoneypotField />
                 <label htmlFor="newsletter-email" className="sr-only">
                   Tu email
                 </label>

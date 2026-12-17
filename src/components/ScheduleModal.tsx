@@ -1,11 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { trackConsulta } from "../data/consultas";
-import { sendLead } from "../data/leads";
+import { honeypotValue, sendLead } from "../data/leads";
 import { trackLead } from "../data/tracking";
 import { formatKm, whatsappLink, type Car } from "../data/cars";
 import { cn } from "../utils/cn";
 import { ArrowUpRight, Calendar, Check, Clock, Whatsapp } from "./Icons";
-import { Modal } from "./ui";
+import { HoneypotField, Modal } from "./ui";
 
 const times = ["10:00", "11:30", "15:00", "16:30", "18:00"];
 
@@ -99,6 +99,7 @@ export default function ScheduleModal({
       phone,
       email,
       detail: vehicle,
+      website: honeypotValue(event.currentTarget),
       when: `${selectedDay.weekday} ${selectedDay.day} ${selectedDay.month} · ${time} h`,
     });
     window.open(url, "_blank", "noopener,noreferrer");
@@ -165,6 +166,7 @@ export default function ScheduleModal({
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="min-h-0 flex-1 overflow-y-auto">
+          <HoneypotField />
           <div className="border-b border-line/70 bg-cream/60 px-6 pb-6 pt-7 sm:px-8 sm:pt-8">
             <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em] text-moss">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-moss" />

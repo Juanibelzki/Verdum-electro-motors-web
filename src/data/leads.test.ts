@@ -15,6 +15,11 @@ describe("buildLeadPayload", () => {
     expect(payload.name).toBe("Ana");
   });
 
+  it("pasa el campo trampa tal como lo completó quien envió el formulario", () => {
+    const payload = buildLeadPayload({ ...lead, website: "spam.com" }, { search: "", href: "h" });
+    expect(payload.website).toBe("spam.com");
+  });
+
   it("marca como directo una visita sin campaña", () => {
     expect(buildLeadPayload(lead, { search: "", href: "https://x/" }).origin).toBe("directo");
   });

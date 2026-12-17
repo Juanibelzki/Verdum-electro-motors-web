@@ -7,10 +7,13 @@ var SHEET_NAME = "Contactos";
 var FORMS = { visita: "Agendar visita", tasacion: "Tasación", novedades: "Novedades" };
 var HEADERS = ["Fecha", "Formulario", "Nombre", "Teléfono", "Email", "Detalle", "Día y hora", "Origen", "Página"];
 
-/** Corta a 500 caracteres y evita que un texto se interprete como fórmula. */
+/**
+ * Corta a 500 caracteres y guarda siempre como texto: el apóstrofo (que Sheets no muestra)
+ * evita fórmulas y que un teléfono pierda el 0 inicial o un "4-12" se vuelva fecha.
+ */
 function safeCell(value) {
   var text = String(value == null ? "" : value).slice(0, 500);
-  return /^[=+\-@]/.test(text) ? "'" + text : text;
+  return text ? "'" + text : text;
 }
 
 function reply(ok) {

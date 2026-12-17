@@ -12,6 +12,8 @@ export type Lead = {
   email?: string;
   detail?: string;
   when?: string;
+  /** Campo trampa: invisible para las personas; si llega con algo, lo completó un bot. */
+  website?: string;
 };
 
 /** URL de la aplicación web de Apps Script (termina en /exec). Vacía = no se envía nada. */
@@ -40,10 +42,13 @@ export function buildLeadPayload(
     when: clip(lead.when),
     origin: clip(origin) || "directo",
     page: clip(location.href),
-    // Campo trampa: siempre vacío desde la web; el script descarta lo que llegue con algo.
-    website: "",
+    website: clip(lead.website),
   };
 }
+
+/** Lee el campo trampa de un formulario (ver HoneypotField). */
+export const honeypotValue = (form: HTMLFormElement): string =>
+  (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
 
 export function sendLead(lead: Lead, endpoint: string = LEADS_ENDPOINT): void {
   if (!endpoint) return;

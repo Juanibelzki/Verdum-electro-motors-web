@@ -8,7 +8,7 @@ import {
 } from "react";
 import { trackConsulta } from "../data/consultas";
 import { whatsappLink } from "../data/cars";
-import { sendLead } from "../data/leads";
+import { honeypotValue, sendLead } from "../data/leads";
 import { trackLead } from "../data/tracking";
 import {
   MAX_TASACION_PHOTOS,
@@ -17,7 +17,7 @@ import {
   TASACION_MIN_YEAR,
 } from "../data/tasacion";
 import { ArrowUpRight, Camera, Check, Sparkles, Whatsapp, X } from "./Icons";
-import { Eyebrow, Reveal } from "./ui";
+import { Eyebrow, HoneypotField, Reveal } from "./ui";
 
 const inputClass =
   "w-full rounded-xl border border-line bg-white/65 px-3.5 py-3 text-[12.5px] font-medium text-ink placeholder:text-muted/50 transition focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/10 disabled:cursor-not-allowed disabled:opacity-60";
@@ -217,6 +217,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
     trackLead("tasacion");
     sendLead({
       form: "tasacion",
+      website: honeypotValue(event.currentTarget),
       name,
       phone,
       detail: `${brand} ${model} ${year} · ${kmNumber.toLocaleString("es-AR")} km${
@@ -380,6 +381,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit}>
+                    <HoneypotField />
                     <div className="flex items-start justify-between gap-3">
                       <div>
                         <p className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-muted">
