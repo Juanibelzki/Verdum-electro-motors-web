@@ -9,6 +9,7 @@ import {
 import { trackConsulta } from "../data/consultas";
 import { whatsappLink } from "../data/cars";
 import { sendLead } from "../data/leads";
+import { trackLead } from "../data/tracking";
 import {
   MAX_TASACION_PHOTOS,
   MAX_TASACION_PHOTO_BYTES,
@@ -213,6 +214,7 @@ export default function SellCar({ onSchedule }: { onSchedule: () => void }) {
     }
 
     const message = messageLines.join("\n");
+    trackLead("tasacion");
     sendLead({
       form: "tasacion",
       name,

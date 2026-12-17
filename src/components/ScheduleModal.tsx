@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { trackConsulta } from "../data/consultas";
 import { sendLead } from "../data/leads";
+import { trackLead } from "../data/tracking";
 import { formatKm, whatsappLink, type Car } from "../data/cars";
 import { cn } from "../utils/cn";
 import { ArrowUpRight, Calendar, Check, Clock, Whatsapp } from "./Icons";
@@ -91,6 +92,7 @@ export default function ScheduleModal({
     setSentLink(url);
     setSubmitted(true);
     trackConsulta("agendar-visita");
+    trackLead("visita");
     sendLead({
       form: "visita",
       name,

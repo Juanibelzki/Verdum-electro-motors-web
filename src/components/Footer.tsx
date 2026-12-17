@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { trackConsulta } from "../data/consultas";
 import { sendLead } from "../data/leads";
+import { trackLead } from "../data/tracking";
 import { whatsappLink } from "../data/cars";
 import {
   ArrowUpRight,
@@ -54,6 +55,7 @@ export default function Footer({ onSchedule }: { onSchedule: () => void }) {
     setSentLink(url);
     setSubscribed(true);
     trackConsulta("footer-form");
+    trackLead("novedades");
     sendLead({ form: "novedades", email });
     window.open(url, "_blank", "noopener,noreferrer");
   };
