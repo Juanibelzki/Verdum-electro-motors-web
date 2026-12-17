@@ -14,8 +14,8 @@ Google y que llegue un aviso por email, sin cambiar lo que ve el cliente (sigue 
   medir anuncios más adelante.
 
 ## Fuera de alcance
-- Los botones "Consultar por WhatsApp" de cada auto: no son formularios. Se miden con Analytics en
-  el siguiente trabajo.
+- Guardar en la planilla los clics en "Consultar por WhatsApp": no son formularios y no traen datos
+  de contacto. Se miden como conversión (ver Medición).
 - Guardar en Supabase y verlo en el panel admin (queda para cuando se retome el rediseño del panel).
 - Dominio propio, SEO, Perfil de Empresa en Google.
 
